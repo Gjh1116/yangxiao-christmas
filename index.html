@@ -24,37 +24,25 @@
 </script>
 <script>
   (function () {
-    var KEY = "aurora-noel-public-settings-v1";
-    var NS = "yangxiao:";
     var custom = {
       greeting: "圣诞快乐！！！Xiao！！！。",
       sub: "一位来自远方的朋友。",
-      photoSize: 1.35
+      photoSize: 1.35,
+      music: true,
+      volume: 0.72,
+      sensitivity: 1,
+      snow: 1,
+      autoRotate: false,
+      mood: 0,
+      preview: false
     };
-    var realGet = localStorage.getItem.bind(localStorage);
-    var realSet = localStorage.setItem.bind(localStorage);
-    var realRemove = localStorage.removeItem.bind(localStorage);
-    var saved = {};
-    try { saved = JSON.parse(realGet(NS + KEY) || "{}") || {}; } catch (e) {}
-    for (var k in custom) saved[k] = custom[k];
-    realSet(NS + KEY, JSON.stringify(saved));
-    Object.defineProperty(localStorage, "getItem", { configurable: true, value: function (k) { return realGet(k === KEY ? NS + k : k); } });
-    Object.defineProperty(localStorage, "setItem", { configurable: true, value: function (k, v) { return realSet(k === KEY ? NS + k : k, v); } });
-    Object.defineProperty(localStorage, "removeItem", { configurable: true, value: function (k) { return realRemove(k === KEY ? NS + k : k); } });
-
-    var manifest = window.__YANGXIAO_MANIFEST__;
-    if (!manifest) return;
-    var originalFetch = window.fetch.bind(window);
-    window.fetch = function (input, init) {
-      var url = typeof input === "string" ? input : (input && input.url) || "";
-      if (url.indexOf("assets/photos/manifest.json") !== -1) {
-        return Promise.resolve(new Response(JSON.stringify(manifest), {
-          status: 200,
-          headers: { "Content-Type": "application/json" }
-        }));
-      }
-      return originalFetch(input, init);
-    };
+    try {
+      var key = "aurora-noel-public-settings-v1";
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) {}
+      for (var k in custom) saved[k] = custom[k];
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch (e) {}
   })();
 </script>
 <style>
